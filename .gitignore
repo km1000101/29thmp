@@ -1,0 +1,33 @@
+# Large model files
+*.h5
+*.bin
+model/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+temp_audio.wav
+*.tmp
+
+# Large media files (optional - uncomment if you want to exclude GIFs)
+# ISL_Gifs/*.gif
+# ISL_Gifs/*.jpg
