@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Language Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.11.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>Sign Language to Text</h1>
+            <p class="subtitle">Voice Recognition + Sign Language Detection</p>
+            <div id="server-status" class="server-status">
+                <span id="status-indicator" class="status-indicator"></span>
+                <span id="status-text" class="status-text">Checking server connection...</span>
+            </div>
+        </div>
+    </header>
+    
+    <div class="main-container">
+        <div class="mode-selector">
+            <button id="sign-mode" class="mode-btn active">Sign Language Mode</button>
+            <button id="voice-mode" class="mode-btn">Voice Recognition Mode</button>
+        </div>
+        
+        <div class="content-container">
+            <!-- Sign Language Mode -->
+            <div id="sign-mode-content" class="mode-content active">
+                <div class="sign-mode-content">
+                    <div class="canvas-container">
+                        <video id="video" style="display: none;"></video>
+                        <canvas id="canvas" width="640px" height="480px"></canvas>
+                    </div>
+                    <div id="output"></div>
+                </div>
+            </div>
+            
+            <!-- Voice Recognition Mode -->
+            <div id="voice-mode-content" class="mode-content">
+                <div class="voice-container">
+                    <div class="voice-status">
+                        <div id="voice-indicator" class="voice-indicator"></div>
+                        <p id="voice-text">Click the microphone to start speaking</p>
+                    </div>
+                    <button id="voice-btn" class="voice-btn">
+                        <span class="mic-icon">🎤</span>
+                        <span class="mic-text">Start Recording</span>
+                    </button>
+                    <div id="voice-output" class="voice-output">
+                        <p class="placeholder-text">Your recognized speech will appear here</p>
+                    </div>
+                    <div id="gif-display" class="gif-display">
+                        <div class="gif-placeholder">
+                            <div class="gif-icon">🎬</div>
+                            <p>Sign language GIFs will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="chat-bubble">
+        <img src="https://img.icons8.com/color/48/000000/chat--v1.png" alt="Chat"/>
+    </div>
+
+    <div id="chat-window">
+        <div id="chat-header">
+            <h2>Sign Language Bot</h2>
+            <button id="close-chat">×</button>
+        </div>
+        <div id="chat-body">
+            <div class="chat-message bot">
+                <p>Hello! I'm the Sign Language Bot. I can help you with both sign language detection and voice recognition. Try switching between modes using the buttons above!</p>
+            </div>
+        </div>
+        <div id="chat-footer">
+            <input type="text" id="chat-input" placeholder="Ask a question...">
+            <button id="chat-send">Send</button>
+        </div>
+    </div>
+
+    <!-- Server Connection Modal -->
+    <div id="server-modal" class="server-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Server Connection</h3>
+            </div>
+            <div class="modal-body">
+                <p id="modal-message">Connecting to server...</p>
+                <div class="connection-options">
+                    <button id="retry-connection" class="retry-btn">Retry Connection</button>
+                    <button id="offline-mode" class="offline-btn">Continue Offline</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
